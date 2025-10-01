@@ -1,0 +1,7 @@
+<DadosPessoais>
+    <Pessoa Nome="Rodrigo">
+        <CPF>39695363830</CPF>
+        <Sexo>Masculino</Sexo>
+        <Endereco>Rua 177</Endereco>
+    </Pessoa>
+</DadosPessoais>

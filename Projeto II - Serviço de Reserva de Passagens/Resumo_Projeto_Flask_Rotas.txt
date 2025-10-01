@@ -1,0 +1,64 @@
+# Projeto Flask + PostgreSQL na AWS
+
+## Objetivo
+Desenvolver uma aplicação web simples em Flask, hospedada em uma instância EC2, 
+para consultar rotas armazenadas em um banco de dados PostgreSQL no RDS.
+
+---
+
+## Serviços AWS utilizados
+- **Amazon EC2 (Elastic Compute Cloud)**  
+  → Hospedou a aplicação Flask.  
+  → Permitiu expor a API via porta 5005 para acesso externo.  
+
+- **Amazon RDS (Relational Database Service)**  
+  → Banco de dados PostgreSQL "rotas".  
+  → Armazenou a tabela `horarios` com linhas, origens, destinos, dias da semana e horários.  
+
+---
+
+## Passos realizados
+
+1. **Banco de Dados (RDS - PostgreSQL)**  
+   - Criado banco `rotas` no RDS.  
+   - Tabela `horarios` criada:  
+     ```sql
+     create table horarios(
+       horario_id serial primary key,
+       linha varchar(60) not null,
+       origem varchar(30) not null,
+       destino varchar(30) not null,
+       dia_semana varchar(30) not null,
+       hora time not null
+     );
+     ```
+   - Dados inseridos com rotas de exemplo (Novo Hamburgo ↔ Santa Maria e Porto Alegre ↔ Novo Hamburgo).  
+
+2. **Aplicação Flask (EC2)**  
+   - Criado arquivo `app_consulta.py` com rota `/consulta`.  
+   - Código conecta ao RDS usando psycopg2.  
+   - A API recebe parâmetros via GET (`origem` e `hora`) e retorna os registros correspondentes.  
+   - Exemplo de uso:  
+     ```
+     http://<IP_EC2>:5005/consulta?origem=Porto%20Alegre&hora=20:30
+     ```
+
+3. **Integração EC2 ↔ RDS**  
+   - Configuração do Security Group para liberar a porta do PostgreSQL (5432) para o EC2.  
+   - Configuração do Security Group da instância EC2 para liberar a porta 5005 (API Flask) para o cliente.  
+
+---
+
+## Resultado
+- Aplicação Flask rodando no EC2.  
+- Banco PostgreSQL no RDS com tabela populada.  
+- API `/consulta` retorna os registros filtrados conforme parâmetros de origem e hora.  
+
+---
+
+## Tecnologias utilizadas
+- **Python 3 + Flask** (API Web).  
+- **psycopg2** (driver PostgreSQL para Python).  
+- **PostgreSQL (RDS)**.  
+- **AWS EC2** (hospedagem da aplicação).  
+- **AWS RDS** (banco gerenciado).

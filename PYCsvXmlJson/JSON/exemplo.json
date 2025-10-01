@@ -1,0 +1,18 @@
+{
+    "Fernando": {
+        "CPF": "39695363830",
+        "Sexo": "Masculino",
+        "Endereço": "Casa 177",
+        "Idade": 20
+    },
+    "Rodrigo": {
+        "CPF": "123456788",
+        "Sexo": "Masculino",
+        "Endereço": "Casa 187",
+        "Idade": 34,
+        "Filhos": [
+            "Rodrigo",
+            "Lucas"
+        ]
+    }
+}
